@@ -1,50 +1,68 @@
-// UC8.java
-// Demonstrates modular design using utility static methods
-// Prints character patterns for a given message
-
 import java.util.HashMap;
 import java.util.Map;
 
-public class UC8 {
+class Input {
 
-    // Method to initialize patterns for characters
-    public static Map<Character, String[]> initCharacterPatterns() {
+    // Method to create character patterns using HashMap
+    public static Map<Character, String[]> createPatternMap() {
+        Map<Character, String[]> map = new HashMap<>();
 
-        Map<Character, String[]> patterns = new HashMap<>();
-
-        patterns.put('A', new String[]{
+        // Pattern for 'O'
+        map.put('O', new String[]{
                 " *** ",
                 "*   *",
-                "*****",
                 "*   *",
-                "*   *"
+                "*   *",
+                " *** "
         });
 
-        patterns.put('B', new String[]{
+        // Pattern for 'P'
+        map.put('P', new String[]{
                 "**** ",
                 "*   *",
                 "**** ",
-                "*   *",
-                "**** "
+                "*    ",
+                "*    "
         });
 
-        patterns.put('C', new String[]{
-                " ****",
+        // Pattern for 'S'
+        map.put('S', new String[]{
+                " *** ",
                 "*    ",
-                "*    ",
-                "*    ",
-                " ****"
+                " *** ",
+                "    *",
+                " *** "
         });
 
-        patterns.put('D', new String[]{
-                "**** ",
-                "*   *",
-                "*   *",
-                "*   *",
-                "**** "
-        });
+        return map;
+    }
 
-        patterns.put('E', new String[]{
-                "*****",
-                "*    ",
-                "**** ",
+    // Method to display banner
+    public static void printBanner(String text, Map<Character, String[]> map) {
+
+        int height = 5; // each character has 5 rows
+
+        for (int i = 0; i < height; i++) {
+            StringBuilder line = new StringBuilder();
+
+            for (char ch : text.toCharArray()) {
+                String[] pattern = map.get(ch);
+                if (pattern != null) {
+                    line.append(pattern[i]).append("  ");
+                }
+            }
+
+            System.out.println(line);
+        }
+    }
+
+    // Main method
+    public static void main(String[] args) {
+
+        Map<Character, String[]> patternMap = createPatternMap();
+
+        String word = "OOPS";
+
+        printBanner(word, patternMap);
+    }
+}
